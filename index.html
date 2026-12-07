@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Favorite Person ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top left, #ffd6e7 0%, #ffeef4 42%, #f8bbd0 100%);
+      color: #2d1624;
+      padding: 24px 16px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient floating hearts background */
+    .bg-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bg-heart {
+      position: absolute;
+      bottom: -40px;
+      font-size: 20px;
+      opacity: 0.35;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.9);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.4;
+      }
+      85% {
+        opacity: 0.35;
+      }
+      100% {
+        transform: translateY(-110vh) rotate(25deg) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    /* Main glass card */
+    .card {
+      width: 100%;
+      max-width: 560px;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      border-radius: 30px;
+      padding: 42px 32px;
+      box-shadow:
+        0 25px 60px rgba(180, 35, 95, 0.16),
+        0 4px 16px rgba(255, 255, 255, 0.7) inset;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .envelope-icon {
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff4d79, #e11d48);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      box-shadow: 0 12px 26px rgba(225, 29, 72, 0.32);
+      animation: heartbeat 1.7s infinite ease-in-out;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.09); }
+      45% { transform: scale(0.98); }
+      65% { transform: scale(1.06); }
+    }
+
+    h1, h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      color: #881337;
+      letter-spacing: -0.01em;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 1.02rem;
+      color: #6d435a;
+      margin-bottom: 30px;
+      line-height: 1.55;
+    }
+
+    .button-stage {
+      position: relative;
+      min-height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 14px 34px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #f43f5e, #be123c);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.36);
+      z-index: 2;
+    }
+
+    #yesBtn:hover {
+      transform: translateY(-3px) scale(1.06);
+      box-shadow: 0 14px 30px rgba(225, 29, 72, 0.45);
+    }
+
+    #noBtn {
+      background: #fff0f5;
+      color: #703953;
+      border: 1.5px solid #f5c2d3;
+      box-shadow: 0 6px 16px rgba(112, 57, 83, 0.12);
+      z-index: 5;
+    }
+
+    .tease-text {
+      margin-top: 14px;
+      min-height: 24px;
+      font-size: 0.95rem;
+      color: #be123c;
+      font-weight: 600;
+    }
+
+    /* Revealed Apology Letter */
+    #apologySection {
+      display: none;
+      text-align: left;
+      animation: revealCard 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes revealCard {
+      from { opacity: 0; transform: translateY(18px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .letter-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .letter-header span {
+      display: inline-block;
+      background: #ffe4ec;
+      color: #be123c;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .letter-header h2 {
+      font-size: 2rem;
+    }
+
+    .letter-paper {
+      background: linear-gradient(180deg, #fff9fb 0%, #fff1f5 100%);
+      border: 1px solid #f9d1df;
+      border-radius: 20px;
+      padding: 24px 22px;
+      line-height: 1.75;
+      color: #3d2130;
+      font-size: 0.99rem;
+      box-shadow: 0 10px 25px rgba(190, 18, 60, 0.06);
+    }
+
+    .letter-paper p + p {
+      margin-top: 13px;
+    }
+
+    .promise-list {
+      margin: 16px 0;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .promise-list li {
+      position: relative;
+      padding-left: 26px;
+      margin-bottom: 8px;
+    }
+
+    .promise-list li::before {
+      content: "💖";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 0.9rem;
+    }
+
+    .sign-off {
+      margin-top: 18px;
+      font-family: "Playfair Display", Georgia, serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: #881337;
+      text-align: right;
+    }
+
+    /* Kissing Cartoons Scene */
+    .cartoon-stage {
+      margin-top: 24px;
+      background: linear-gradient(135deg, #ffe5ee 0%, #ffd6e5 100%);
+      border: 1.5px solid #f8bfd4;
+      border-radius: 22px;
+      padding: 18px 14px 12px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .cartoon-caption {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #9f1239;
+      margin-bottom: 6px;
+    }
+
+    .kiss-svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Animated lean-in kiss motion */
+    .boy-char {
+      transform-origin: 115px 150px;
+      animation: boyLean 3.2s infinite ease-in-out;
+    }
+
+    .girl-char {
+      transform-origin: 225px 150px;
+      animation: girlLean 3.2s infinite ease-in-out;
+    }
+
+    @keyframes boyLean {
+      0%, 100% { transform: translateX(0px) rotate(0deg); }
+      35%, 65% { transform: translateX(13px) rotate(6deg); }
+    }
+
+    @keyframes girlLean {
+      0%, 100% { transform: translateX(0px) rotate(0deg); }
+      35%, 65% { transform: translateX(-13px) rotate(-6deg); }
+    }
+
+    .kiss-heart-pop {
+      transform-origin: 170px 72px;
+      animation: popHeart 3.2s infinite ease-in-out;
+    }
+
+    @keyframes popHeart {
+      0%, 25%, 100% { opacity: 0; transform: translateY(10px) scale(0.4); }
+      45%, 65% { opacity: 1; transform: translateY(-6px) scale(1.15); }
+    }
+
+    .blush {
+      animation: blushGlow 3.2s infinite ease-in-out;
+    }
+
+    @keyframes blushGlow {
+      0%, 100% { opacity: 0.45; }
+      45%, 65% { opacity: 0.95; }
+    }
+
+    /* Burst hearts on Yes click */
+    .burst-heart {
+      position: fixed;
+      pointer-events: none;
+      font-size: 22px;
+      z-index: 20;
+      animation: burstFly 1.3s ease-out forwards;
+    }
+
+    @keyframes burstFly {
+      0% { transform: translate(0, 0) scale(0.6); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(1.3); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-hearts" id="bgHearts"></div>
+
+  <main class="card">
+    <!-- Step 1: Question Gate -->
+    <div id="gateSection">
+      <div class="envelope-icon">💌</div>
+      <h1>Do you love me?</h1>
+      <p class="subtitle">I made a little letter for you, but you have to answer this first...</p>
+
+      <div class="button-stage">
+        <button id="yesBtn" type="button">Yes, I do ❤️</button>
+        <button id="noBtn" type="button">No</button>
+      </div>
+
+      <p class="tease-text" id="teaseText"></p>
+    </div>
+
+    <!-- Step 2: Apology Letter + Kissing Cartoons -->
+    <section id="apologySection" aria-live="polite">
+      <div class="letter-header">
+        <span></span>
+        <h2></h2>
+      </div>
+
+      <div class="letter-paper">
+        <p><strong></strong>,</p>
+        <p>
+        </p>
+        <ul class="promise-list">
+          <li></li>
+          <li></li>
+          <li></li>
+        </ul>
+        <p>
+        </p>
+        <div class="sign-off">,<br /></div>
+      </div>
+
+      <!-- Cute Kissing Cartoons Scene -->
+      <div class="cartoon-stage">
+        <div class="cartoon-caption">Sending you a million kisses 💕</div>
+        <svg class="kiss-svg" viewBox="0 0 340 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two cute cartoon characters kissing with floating hearts">
+          <!-- Soft ground shadow -->
+          <ellipse cx="170" cy="174" rx="115" ry="10" fill="#f3a6c0" opacity="0.55" />
+
+          <!-- Floating pop heart between them -->
+          <g class="kiss-heart-pop">
+            <path d="M170 68 C170 59, 156 54, 156 65 C156 74, 170 83, 170 83 C170 83, 184 74, 184 65 C184 54, 170 59, 170 68 Z" fill="#e11d48" />
+            <path d="M145 48 C145 43, 137 40, 137 46 C137 51, 145 56, 145 56 C145 56, 153 51, 153 46 C153 40, 145 43, 145 48 Z" fill="#fb7185" />
+            <path d="M196 46 C196 41, 188 38, 188 44 C188 49, 196 54, 196 54 C196 54, 204 49, 204 44 C204 38, 196 41, 196 46 Z" fill="#fb7185" />
+          </g>
+
+          <!-- Left Cartoon Character (Boy) -->
+          <g class="boy-char">
+            <!-- Body / Sweater -->
+            <path d="M84 170 C84 138, 138 138, 138 170 Z" fill="#3b82f6" />
+            <!-- Neck -->
+            <rect x="105" y="128" width="12" height="14" rx="5" fill="#ffd7ba" />
+            <!-- Head -->
+            <circle cx="112" cy="102" r="30" fill="#ffd7ba" />
+            <!-- Hair -->
+            <path d="M82 98 C82 72, 142 70, 142 98 C136 84, 118 82, 106 86 C95 89, 86 92, 82 98 Z" fill="#2b1d26" />
+            <!-- Happy closed eye -->
+            <path d="M116 99 Q122 93 128 99" stroke="#2b1d26" stroke-width="2.6" fill="none" stroke-linecap="round" />
+            <!-- Blush -->
+            <ellipse class="blush" cx="123" cy="109" rx="6" ry="3.5" fill="#fb7185" />
+            <!-- Kissy lips -->
+            <path d="M138 111 Q144 108 140 113 Q144 117 138 115" stroke="#e11d48" stroke-width="2.5" fill="none" stroke-linecap="round" />
+          </g>
+
+          <!-- Right Cartoon Character (Girl) -->
+          <g class="girl-char">
+            <!-- Long Back Hair -->
+            <path d="M196 95 C192 125, 194 150, 202 158 L254 158 C262 150, 264 125, 258 95 Z" fill="#3b1f2b" />
+            <!-- Dress / Top -->
+            <path d="M202 170 C202 138, 254 138, 254 170 Z" fill="#f43f5e" />
+            <!-- Neck -->
+            <rect x="222" y="128" width="12" height="14" rx="5" fill="#ffe0c8" />
+            <!-- Head -->
+            <circle cx="228" cy="102" r="30" fill="#ffe0c8" />
+            <!-- Front Hair & Bangs -->
+            <path d="M198 100 C198 70, 258 70, 258 100 C248 84, 232 84, 218 88 C208 91, 202 95, 198 100 Z" fill="#3b1f2b" />
+            <!-- Cute Hair Bow -->
+            <circle cx="246" cy="78" r="4" fill="#ff4d79" />
+            <path d="M246 78 L237 71 L239 83 Z" fill="#ff7597" />
+            <path d="M246 78 L256 73 L253 85 Z" fill="#ff7597" />
+            <!-- Happy closed eye -->
+            <path d="M212 99 Q218 93 224 99" stroke="#2b1d26" stroke-width="2.6" fill="none" stroke-linecap="round" />
+            <!-- Blush -->
+            <ellipse class="blush" cx="216" cy="109" rx="6" ry="3.5" fill="#fb7185" />
+            <!-- Kissy lips -->
+            <path d="M202 111 Q196 108 200 113 Q196 117 202 115" stroke="#e11d48" stroke-width="2.5" fill="none" stroke-linecap="round" />
+          </g>
+        </svg>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const gateSection = document.getElementById("gateSection");
+    const apologySection = document.getElementById("apologySection");
+    const teaseText = document.getElementById("teaseText");
+    const bgHearts = document.getElementById("bgHearts");
+
+    // Generate soft floating background hearts
+    const heartIcons = ["💗", "💖", "💕", "🌸", "❤️"];
+    for (let i = 0; i < 18; i++) {
+      const span = document.createElement("span");
+      span.className = "bg-heart";
+      span.textContent = heartIcons[i % heartIcons.length];
+      span.style.left = `${Math.random() * 100}%`;
+      span.style.animationDuration = `${7 + Math.random() * 8}s`;
+      span.style.animationDelay = `${Math.random() * 6}s`;
+      span.style.fontSize = `${16 + Math.random() * 16}px`;
+      bgHearts.appendChild(span);
+    }
+
+    const messages = [
+      "Nice try! That button is broken 😄",
+      "Are you sure? Look how shiny the Yes button is ✨",
+      "Nope, you can't catch me 🏃‍♂️💨",
+      "Error 404: 'No' not found ❤️",
+      "Okay okay, just click Yes already 🥺"
+    ];
+
+    let dodgeCount = 0;
+
+    function moveNoButton() {
+      if (noBtn.style.position !== "fixed") {
+        noBtn.style.position = "fixed";
+      }
+
+      const padding = 20;
+      const btnRect = noBtn.getBoundingClientRect();
+      const maxX = Math.max(padding, window.innerWidth - btnRect.width - padding);
+      const maxY = Math.max(padding, window.innerHeight - btnRect.height - padding);
+
+      const randomX = padding + Math.random() * (maxX - padding);
+      const randomY = padding + Math.random() * (maxY - padding);
+
+      noBtn.style.left = `${randomX}px`;
+      noBtn.style.top = `${randomY}px`;
+
+      // Slightly grow the Yes button each time she tries to click No
+      const scale = Math.min(1.32, 1 + (dodgeCount + 1) * 0.05);
+      yesBtn.style.transform = `scale(${scale})`;
+
+      teaseText.textContent = messages[dodgeCount % messages.length];
+      dodgeCount += 1;
+    }
+
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+    noBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+
+    function celebrateHearts(x, y) {
+      for (let i = 0; i < 24; i++) {
+        const el = document.createElement("span");
+        el.className = "burst-heart";
+        el.textContent = heartIcons[i % heartIcons.length];
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        const angle = (Math.PI * 2 * i) / 24;
+        const dist = 70 + Math.random() * 120;
+        el.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+        el.style.setProperty("--dy", `${Math.sin(angle) * dist - 30}px`);
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1350);
+      }
+    }
+
+    yesBtn.addEventListener("click", (e) => {
+      celebrateHearts(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2);
+      noBtn.style.display = "none";
+      gateSection.style.display = "none";
+      apologySection.style.display = "block";
+    });
+  </script>
+</body>
+</html>
